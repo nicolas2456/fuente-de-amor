@@ -1,0 +1,1613 @@
+<!DOCTYPE html>
+<html>
+<head>
+            <style>.lw { font-size: 60px; }</style>
+        </head>
+        <body>
+            
+
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Motel Fuente de Amor - Suites románticas con jacuzzi y servicios premium. Tu escape romántico ideal en un ambiente elegante y discreto.">
+    <meta name="keywords" content="motel, suites románticas, jacuzzi, hospedaje parejas, motel de lujo">
+    
+    <!-- Open Graph -->
+    <meta property="og:title" content="Motel Fuente de Amor | Suites Románticas Premium">
+    <meta property="og:description" content="Momentos únicos en el lugar perfecto. Suites elegantes con jacuzzi y servicios exclusivos.">
+    <meta property="og:type" content="website">
+    <meta property="og:image" content="og-image.jpg">
+    
+    <title>Motel Fuente de Amor | Tu Escape Romántico Ideal</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&amp;family=Montserrat:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* ========================================
+           VARIABLES Y RESET
+        ======================================== */
+        :root {
+            --color-primary: #A855A8;
+            --color-secondary: #E879F9;
+            --color-background-dark: #0A0A0A;
+            --color-background-gray: #1A1A1A;
+            --color-text-primary: #FFFFFF;
+            --color-text-secondary: #D1D1D1;
+            --color-accent: #F472B6;
+            
+            --font-heading: 'Playfair Display', serif;
+            --font-body: 'Montserrat', sans-serif;
+            
+            --spacing-xs: 0.5rem;
+            --spacing-sm: 1rem;
+            --spacing-md: 2rem;
+            --spacing-lg: 4rem;
+            --spacing-xl: 6rem;
+            
+            --transition-smooth: all 0.3s ease;
+            --border-radius: 8px;
+            --box-shadow: 0 4px 20px rgba(168, 85, 168, 0.3);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        body {
+            font-family: var(--font-body);
+            background-color: var(--color-background-dark);
+            color: var(--color-text-primary);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+        
+        img {
+            max-width: 100%;
+            height: auto;
+            display: block;
+        }
+        
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+        
+        /* ========================================
+           HEADER Y NAVEGACIÓN
+        ======================================== */
+        .header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background: rgba(10, 10, 10, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            transition: var(--transition-smooth);
+            border-bottom: 1px solid rgba(168, 85, 168, 0.2);
+        }
+        
+        .header.scrolled {
+            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.5);
+        }
+        
+        .header__container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .header__logo {
+            font-family: var(--font-heading);
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--color-secondary);
+            text-shadow: 0 0 20px rgba(232, 121, 249, 0.5);
+        }
+        
+        .header__nav {
+            display: none;
+        }
+        
+        .header__nav-list {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+        
+        .header__nav-link {
+            color: var(--color-text-secondary);
+            font-weight: 500;
+            transition: var(--transition-smooth);
+            position: relative;
+        }
+        
+        .header__nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(90deg, var(--color-primary), var(--color-secondary));
+            transition: var(--transition-smooth);
+        }
+        
+        .header__nav-link:hover {
+            color: var(--color-secondary);
+        }
+        
+        .header__nav-link:hover::after {
+            width: 100%;
+        }
+        
+        .header__hamburger {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+            z-index: 1001;
+        }
+        
+        .header__hamburger-line {
+            width: 30px;
+            height: 3px;
+            background: var(--color-secondary);
+            transition: var(--transition-smooth);
+            border-radius: 2px;
+        }
+        
+        .header__hamburger.active .header__hamburger-line:nth-child(1) {
+            transform: rotate(45deg) translate(8px, 8px);
+        }
+        
+        .header__hamburger.active .header__hamburger-line:nth-child(2) {
+            opacity: 0;
+        }
+        
+        .header__hamburger.active .header__hamburger-line:nth-child(3) {
+            transform: rotate(-45deg) translate(8px, -8px);
+        }
+        
+        .header__mobile-menu {
+            position: fixed;
+            top: 0;
+            right: -100%;
+            width: 80%;
+            max-width: 400px;
+            height: 100vh;
+            background: rgba(10, 10, 10, 0.98);
+            padding: 5rem 2rem;
+            transition: var(--transition-smooth);
+            box-shadow: -5px 0 20px rgba(0, 0, 0, 0.5);
+        }
+        
+        .header__mobile-menu.active {
+            right: 0;
+        }
+        
+        .header__mobile-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+        }
+        
+        .header__mobile-link {
+            font-size: 1.3rem;
+            color: var(--color-text-secondary);
+            font-weight: 500;
+            transition: var(--transition-smooth);
+            display: inline-block;
+        }
+        
+        .header__mobile-link:hover {
+            color: var(--color-secondary);
+            transform: translateX(10px);
+        }
+        
+        /* ========================================
+           HERO SECTION
+        ======================================== */
+        .hero {
+            position: relative;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+        
+        .hero__background {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(10, 10, 10, 0.7), rgba(168, 85, 168, 0.3)),
+                        url('https://images.unsplash.com/photo-1618773928121-c32242e63f39?w=1920') center/cover;
+            z-index: -1;
+        }
+        
+        .hero__background::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at center, transparent 0%, rgba(10, 10, 10, 0.6) 100%);
+        }
+        
+        .hero__content {
+            text-align: center;
+            padding: 2rem;
+            max-width: 900px;
+            animation: fadeInUp 1s ease;
+        }
+        
+        .hero__title {
+            font-family: var(--font-heading);
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, var(--color-secondary), var(--color-primary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-shadow: 0 0 30px rgba(232, 121, 249, 0.5);
+        }
+        
+        .hero__subtitle {
+            font-size: 1.3rem;
+            color: var(--color-text-secondary);
+            margin-bottom: 2rem;
+            font-weight: 300;
+        }
+        
+        .hero__cta {
+            display: inline-block;
+            padding: 1rem 2.5rem;
+            background: linear-gradient(135deg, var(--color-primary), var(--color-secondary));
+            color: var(--color-text-primary);
+            font-weight: 600;
+            font-size: 1.1rem;
+            border-radius: 50px;
+            transition: var(--transition-smooth);
+            box-shadow: 0 4px 15px rgba(168, 85, 168, 0.4);
+            border: 2px solid transparent;
+        }
+        
+        .hero__cta:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 25px rgba(168, 85, 168, 0.6);
+            border-color: var(--color-secondary);
+        }
+        
+        .hero__scroll-indicator {
+            position: absolute;
+            bottom: 2rem;
+            left: 50%;
+            transform: translateX(-50%);
+            animation: bounce 2s infinite;
+        }
+        
+        .hero__scroll-icon {
+            font-size: 2rem;
+            color: var(--color-secondary);
+        }
+        
+        /* ========================================
+           BIENVENIDA / SOBRE NOSOTROS
+        ======================================== */
+        .welcome {
+            padding: var(--spacing-xl) var(--spacing-md);
+            background: var(--color-background-gray);
+            position: relative;
+        }
+        
+        .welcome::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80%;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--color-primary), transparent);
+        }
+        
+        .welcome__container {
+            max-width: 1200px;
+            margin: 0 auto;
+            text-align: center;
+        }
+        
+        .section__title {
+            font-family: var(--font-heading);
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            color: var(--color-secondary);
+        }
+        
+        .section__subtitle {
+            font-size: 1.1rem;
+            color: var(--color-text-secondary);
+            margin-bottom: 3rem;
+            font-style: italic;
+        }
+        
+        .welcome__content {
+            display: grid;
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+        
+        .welcome__text {
+            color: var(--color-text-secondary);
+            font-size: 1.05rem;
+            line-height: 1.8;
+            max-width: 800px;
+            margin: 0 auto 2rem;
+        }
+        
+        .welcome__features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+        
+        .welcome__feature {
+            padding: 2rem;
+            background: rgba(168, 85, 168, 0.05);
+            border-radius: var(--border-radius);
+            border: 1px solid rgba(168, 85, 168, 0.2);
+            transition: var(--transition-smooth);
+        }
+        
+        .welcome__feature:hover {
+            background: rgba(168, 85, 168, 0.1);
+            transform: translateY(-5px);
+            box-shadow: var(--box-shadow);
+        }
+        
+        .welcome__feature-icon {
+            font-size: 2.5rem;
+            color: var(--color-secondary);
+            margin-bottom: 1rem;
+        }
+        
+        .welcome__feature-title {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: var(--color-text-primary);
+        }
+        
+        .welcome__feature-text {
+            color: var(--color-text-secondary);
+            font-size: 0.95rem;
+        }
+        
+        /* ========================================
+           GALERÍA DE SUITES
+        ======================================== */
+        .suites {
+            padding: var(--spacing-xl) var(--spacing-md);
+            background: var(--color-background-dark);
+        }
+        
+        .suites__container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        
+        .suites__grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+        
+        .suite-card {
+            position: relative;
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            background: var(--color-background-gray);
+            transition: var(--transition-smooth);
+            border: 1px solid rgba(168, 85, 168, 0.2);
+        }
+        
+        .suite-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 30px rgba(168, 85, 168, 0.3);
+        }
+        
+        .suite-card__image-wrapper {
+            position: relative;
+            height: 250px;
+            overflow: hidden;
+        }
+        
+        .suite-card__image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition-smooth);
+        }
+        
+        .suite-card:hover .suite-card__image {
+            transform: scale(1.1);
+        }
+        
+        .suite-card__overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(168, 85, 168, 0.7), rgba(232, 121, 249, 0.5));
+            opacity: 0;
+            transition: var(--transition-smooth);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .suite-card:hover .suite-card__overlay {
+            opacity: 1;
+        }
+        
+        .suite-card__overlay-icon {
+            font-size: 3rem;
+            color: var(--color-text-primary);
+        }
+        
+        .suite-card__content {
+            padding: 1.5rem;
+        }
+        
+        .suite-card__title {
+            font-family: var(--font-heading);
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+            color: var(--color-secondary);
+        }
+        
+        .suite-card__description {
+            color: var(--color-text-secondary);
+            font-size: 0.95rem;
+            margin-bottom: 1rem;
+            line-height: 1.6;
+        }
+        
+        .suite-card__features {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.8rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        .suite-card__feature {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.9rem;
+            color: var(--color-text-secondary);
+        }
+        
+        .suite-card__feature-icon {
+            color: var(--color-primary);
+        }
+        
+        .suite-card__cta {
+            display: block;
+            width: 100%;
+            padding: 0.8rem;
+            background: linear-gradient(135deg, var(--color-primary), var(--color-secondary));
+            color: var(--color-text-primary);
+            text-align: center;
+            font-weight: 600;
+            border-radius: var(--border-radius);
+            transition: var(--transition-smooth);
+            border: none;
+            cursor: pointer;
+        }
+        
+        .suite-card__cta:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(168, 85, 168, 0.5);
+        }
+        
+        /* ========================================
+           SERVICIOS E INSTALACIONES
+        ======================================== */
+        .services {
+            padding: var(--spacing-xl) var(--spacing-md);
+            background: var(--color-background-gray);
+        }
+        
+        .services__container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .services__grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+        
+        .service-card {
+            text-align: center;
+            padding: 2rem;
+            background: rgba(168, 85, 168, 0.05);
+            border-radius: var(--border-radius);
+            border: 1px solid rgba(168, 85, 168, 0.2);
+            transition: var(--transition-smooth);
+        }
+        
+        .service-card:hover {
+            background: rgba(168, 85, 168, 0.1);
+            transform: translateY(-5px);
+            box-shadow: var(--box-shadow);
+        }
+        
+        .service-card__icon {
+            font-size: 3rem;
+            color: var(--color-secondary);
+            margin-bottom: 1rem;
+        }
+        
+        .service-card__title {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: var(--color-text-primary);
+        }
+        
+        .service-card__description {
+            color: var(--color-text-secondary);
+            font-size: 0.95rem;
+        }
+        
+        /* ========================================
+           UBICACIÓN Y CONTACTO
+        ======================================== */
+        .location {
+            padding: var(--spacing-xl) var(--spacing-md);
+            background: var(--color-background-dark);
+        }
+        
+        .location__container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .location__content {
+            display: grid;
+            gap: 3rem;
+            margin-top: 3rem;
+        }
+        
+        .location__info {
+            display: grid;
+            gap: 1.5rem;
+        }
+        
+        .location__item {
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+            padding: 1.5rem;
+            background: var(--color-background-gray);
+            border-radius: var(--border-radius);
+            border: 1px solid rgba(168, 85, 168, 0.2);
+            transition: var(--transition-smooth);
+        }
+        
+        .location__item:hover {
+            background: rgba(168, 85, 168, 0.1);
+            box-shadow: var(--box-shadow);
+        }
+        
+        .location__icon {
+            font-size: 1.5rem;
+            color: var(--color-secondary);
+            min-width: 30px;
+        }
+        
+        .location__item-content h3 {
+            font-size: 1.1rem;
+            margin-bottom: 0.3rem;
+            color: var(--color-text-primary);
+        }
+        
+        .location__item-content p {
+            color: var(--color-text-secondary);
+            font-size: 0.95rem;
+        }
+        
+        .location__item-content a {
+            color: var(--color-secondary);
+            transition: var(--transition-smooth);
+        }
+        
+        .location__item-content a:hover {
+            color: var(--color-accent);
+        }
+        
+        .location__map {
+            width: 100%;
+            height: 400px;
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            border: 2px solid rgba(168, 85, 168, 0.2);
+        }
+        
+        .location__map iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+        
+        /* ========================================
+           FORMULARIO DE CONTACTO
+        ======================================== */
+        .contact {
+            padding: var(--spacing-xl) var(--spacing-md);
+            background: var(--color-background-gray);
+        }
+        
+        .contact__container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .contact__form {
+            margin-top: 3rem;
+            padding: 2.5rem;
+            background: var(--color-background-dark);
+            border-radius: var(--border-radius);
+            border: 1px solid rgba(168, 85, 168, 0.2);
+        }
+        
+        .contact__form-group {
+            margin-bottom: 1.5rem;
+        }
+        
+        .contact__form-label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: var(--color-text-primary);
+            font-weight: 500;
+        }
+        
+        .contact__form-input,
+        .contact__form-select,
+        .contact__form-textarea {
+            width: 100%;
+            padding: 1rem;
+            background: var(--color-background-gray);
+            border: 1px solid rgba(168, 85, 168, 0.3);
+            border-radius: var(--border-radius);
+            color: var(--color-text-primary);
+            font-family: var(--font-body);
+            font-size: 1rem;
+            transition: var(--transition-smooth);
+        }
+        
+        .contact__form-input:focus,
+        .contact__form-select:focus,
+        .contact__form-textarea:focus {
+            outline: none;
+            border-color: var(--color-secondary);
+            box-shadow: 0 0 10px rgba(168, 85, 168, 0.3);
+        }
+        
+        .contact__form-textarea {
+            resize: vertical;
+            min-height: 150px;
+        }
+        
+        .contact__form-submit {
+            width: 100%;
+            padding: 1rem;
+            background: linear-gradient(135deg, var(--color-primary), var(--color-secondary));
+            color: var(--color-text-primary);
+            font-weight: 600;
+            font-size: 1.1rem;
+            border: none;
+            border-radius: var(--border-radius);
+            cursor: pointer;
+            transition: var(--transition-smooth);
+        }
+        
+        .contact__form-submit:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(168, 85, 168, 0.5);
+        }
+        
+        /* ========================================
+           FOOTER
+        ======================================== */
+        .footer {
+            background: var(--color-background-dark);
+            padding: var(--spacing-lg) var(--spacing-md) var(--spacing-md);
+            border-top: 1px solid rgba(168, 85, 168, 0.2);
+        }
+        
+        .footer__container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            gap: 3rem;
+        }
+        
+        .footer__section {
+            text-align: center;
+        }
+        
+        .footer__logo {
+            font-family: var(--font-heading);
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--color-secondary);
+            margin-bottom: 1rem;
+        }
+        
+        .footer__description {
+            color: var(--color-text-secondary);
+            font-size: 0.95rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        .footer__title {
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+            color: var(--color-text-primary);
+        }
+        
+        .footer__links {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 0.8rem;
+        }
+        
+        .footer__link {
+            color: var(--color-text-secondary);
+            transition: var(--transition-smooth);
+        }
+        
+        .footer__link:hover {
+            color: var(--color-secondary);
+        }
+        
+        .footer__social {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            margin-top: 1rem;
+        }
+        
+        .footer__social-link {
+            width: 45px;
+            height: 45px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(168, 85, 168, 0.1);
+            border-radius: 50%;
+            color: var(--color-secondary);
+            font-size: 1.2rem;
+            transition: var(--transition-smooth);
+            border: 1px solid rgba(168, 85, 168, 0.2);
+        }
+        
+        .footer__social-link:hover {
+            background: var(--color-primary);
+            color: var(--color-text-primary);
+            transform: translateY(-3px);
+            box-shadow: var(--box-shadow);
+        }
+        
+        .footer__bottom {
+            margin-top: 3rem;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(168, 85, 168, 0.2);
+            text-align: center;
+            color: var(--color-text-secondary);
+            font-size: 0.9rem;
+        }
+        
+        .footer__credits {
+            margin-top: 0.5rem;
+            font-size: 0.85rem;
+        }
+        
+        .footer__credits a {
+            color: var(--color-secondary);
+            transition: var(--transition-smooth);
+        }
+        
+        .footer__credits a:hover {
+            color: var(--color-accent);
+        }
+        
+        /* ========================================
+           BOTÓN FLOTANTE DE WHATSAPP
+        ======================================== */
+        .whatsapp-float {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            width: 60px;
+            height: 60px;
+            background: #25D366;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 15px rgba(37, 211, 102, 0.4);
+            z-index: 999;
+            cursor: pointer;
+            transition: var(--transition-smooth);
+            animation: pulse 2s infinite;
+        }
+        
+        .whatsapp-float:hover {
+            transform: scale(1.1);
+            box-shadow: 0 6px 25px rgba(37, 211, 102, 0.6);
+        }
+        
+        .whatsapp-float__icon {
+            font-size: 2rem;
+            color: white;
+        }
+        
+        .whatsapp-float__tooltip {
+            position: absolute;
+            right: 70px;
+            background: var(--color-background-gray);
+            color: var(--color-text-primary);
+            padding: 0.5rem 1rem;
+            border-radius: var(--border-radius);
+            white-space: nowrap;
+            opacity: 0;
+            pointer-events: none;
+            transition: var(--transition-smooth);
+            border: 1px solid rgba(168, 85, 168, 0.2);
+        }
+        
+        .whatsapp-float:hover .whatsapp-float__tooltip {
+            opacity: 1;
+        }
+        
+        /* ========================================
+           ANIMACIONES
+        ======================================== */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% {
+                transform: translateX(-50%) translateY(0);
+            }
+            40% {
+                transform: translateX(-50%) translateY(-10px);
+            }
+            60% {
+                transform: translateX(-50%) translateY(-5px);
+            }
+        }
+        
+        @keyframes pulse {
+            0% {
+                box-shadow: 0 4px 15px rgba(37, 211, 102, 0.4);
+            }
+            50% {
+                box-shadow: 0 4px 25px rgba(37, 211, 102, 0.6);
+            }
+            100% {
+                box-shadow: 0 4px 15px rgba(37, 211, 102, 0.4);
+            }
+        }
+        
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+        
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        /* ========================================
+           RESPONSIVE - TABLET
+        ======================================== */
+        @media (min-width: 768px) {
+            .hero__title {
+                font-size: 3.5rem;
+            }
+            
+            .hero__subtitle {
+                font-size: 1.5rem;
+            }
+            
+            .section__title {
+                font-size: 3rem;
+            }
+            
+            .location__content {
+                grid-template-columns: 1fr 1fr;
+            }
+            
+            .footer__container {
+                grid-template-columns: repeat(3, 1fr);
+                text-align: left;
+            }
+            
+            .footer__section {
+                text-align: left;
+            }
+            
+            .footer__links {
+                align-items: flex-start;
+            }
+            
+            .footer__social {
+                justify-content: flex-start;
+            }
+        }
+        
+        /* ========================================
+           RESPONSIVE - DESKTOP
+        ======================================== */
+        @media (min-width: 1024px) {
+            .header__hamburger {
+                display: none;
+            }
+            
+            .header__nav {
+                display: block;
+            }
+            
+            .hero__title {
+                font-size: 4.5rem;
+            }
+            
+            .hero__subtitle {
+                font-size: 1.8rem;
+            }
+            
+            .welcome__features {
+                grid-template-columns: repeat(3, 1fr);
+            }
+            
+            .suites__grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+            
+            .services__grid {
+                grid-template-columns: repeat(4, 1fr);
+            }
+            
+            .footer__container {
+                grid-template-columns: 2fr 1fr 1fr 1fr;
+            }
+        }
+    </style>
+
+
+    <!-- ========================================
+         HEADER
+    ======================================== -->
+    <header class="header">
+        <div class="header__container">
+            <a href="#" class="header__logo">Fuente de Amor</a>
+            
+            <nav class="header__nav">
+                <ul class="header__nav-list">
+                    <li><a href="#inicio" class="header__nav-link">Inicio</a></li>
+                    <li><a href="#nosotros" class="header__nav-link">Nosotros</a></li>
+                    <li><a href="#suites" class="header__nav-link">Suites</a></li>
+                    <li><a href="#servicios" class="header__nav-link">Servicios</a></li>
+                    <li><a href="#ubicacion" class="header__nav-link">Ubicación</a></li>
+                    <li><a href="#contacto" class="header__nav-link">Contacto</a></li>
+                </ul>
+            </nav>
+            
+            <div class="header__hamburger">
+                <span class="header__hamburger-line"></span>
+                <span class="header__hamburger-line"></span>
+                <span class="header__hamburger-line"></span>
+            </div>
+        </div>
+        
+        <div class="header__mobile-menu">
+            <ul class="header__mobile-list">
+                <li><a href="#inicio" class="header__mobile-link">Inicio</a></li>
+                <li><a href="#nosotros" class="header__mobile-link">Nosotros</a></li>
+                <li><a href="#suites" class="header__mobile-link">Suites</a></li>
+                <li><a href="#servicios" class="header__mobile-link">Servicios</a></li>
+                <li><a href="#ubicacion" class="header__mobile-link">Ubicación</a></li>
+                <li><a href="#contacto" class="header__mobile-link">Contacto</a></li>
+            </ul>
+        </div>
+    </header>
+    
+    <!-- ========================================
+         HERO SECTION
+    ======================================== -->
+    <section class="hero" id="inicio">
+        <div class="hero__background"></div>
+        <div class="hero__content">
+            <h1 class="hero__title">Fuente de Amor</h1>
+            <p class="hero__subtitle">Momentos únicos en el lugar perfecto</p>
+            <a href="#suites" class="hero__cta">Descubre Nuestras Suites</a>
+        </div>
+        <div class="hero__scroll-indicator">
+            <i class="fas fa-chevron-down hero__scroll-icon"></i>
+        </div>
+    </section>
+    
+    <!-- ========================================
+         BIENVENIDA / SOBRE NOSOTROS
+    ======================================== -->
+    <section class="welcome" id="nosotros">
+        <div class="welcome__container">
+            <h2 class="section__title">Bienvenidos</h2>
+            <p class="section__subtitle">Tu escape romántico ideal</p>
+            
+            <p class="welcome__text">
+                En Motel Fuente de Amor, creamos espacios diseñados para momentos especiales. Nuestras elegantes suites temáticas ofrecen el ambiente perfecto para celebrar el amor en un entorno de privacidad, confort y distinción. Cada detalle ha sido cuidadosamente pensado para que tu experiencia sea inolvidable.
+            </p>
+            
+            <p class="welcome__text">
+                Nos especializamos en brindar servicios premium que combinan sofisticación y calidez. Desde nuestras instalaciones de última generación hasta la atención personalizada de nuestro equipo, garantizamos una estadía que supera las expectativas. Porque sabemos que los mejores recuerdos se construyen en los lugares más especiales.
+            </p>
+            
+            <div class="welcome__features">
+                <div class="welcome__feature fade-in visible">
+                    <i class="fas fa-heart welcome__feature-icon"></i>
+                    <h3 class="welcome__feature-title">Romanticismo</h3>
+                    <p class="welcome__feature-text">Ambientes cuidadosamente diseñados para crear la atmósfera perfecta para momentos especiales e íntimos.</p>
+                </div>
+                
+                <div class="welcome__feature fade-in visible">
+                    <i class="fas fa-shield-alt welcome__feature-icon"></i>
+                    <h3 class="welcome__feature-title">Discreción</h3>
+                    <p class="welcome__feature-text">Tu privacidad es nuestra prioridad. Garajes privados y atención discreta garantizada en todo momento.</p>
+                </div>
+                
+                <div class="welcome__feature fade-in visible">
+                    <i class="fas fa-gem welcome__feature-icon"></i>
+                    <h3 class="welcome__feature-title">Elegancia</h3>
+                    <p class="welcome__feature-text">Suites temáticas equipadas con servicios premium: jacuzzis, decoración sofisticada y todos los detalles.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- ========================================
+         GALERÍA DE SUITES
+    ======================================== -->
+    <section class="suites" id="suites">
+        <div class="suites__container">
+            <h2 class="section__title">Nuestras Suites</h2>
+            <p class="section__subtitle">Espacios únicos para experiencias inolvidables</p>
+            
+            <div class="suites__grid">
+                <article class="suite-card fade-in visible">
+                    <div class="suite-card__image-wrapper">
+                        <img src="https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?w=600" alt="Suite Romance" class="suite-card__image">
+                        <div class="suite-card__overlay">
+                            <i class="fas fa-search-plus suite-card__overlay-icon"></i>
+                        </div>
+                    </div>
+                    <div class="suite-card__content">
+                        <h3 class="suite-card__title">Suite Romance</h3>
+                        <p class="suite-card__description">Elegancia clásica con decoración romántica. El espacio perfecto para celebrar el amor con todos los detalles.</p>
+                        <div class="suite-card__features">
+                            <span class="suite-card__feature">
+                                <i class="fas fa-hot-tub suite-card__feature-icon"></i>
+                                Jacuzzi
+                            </span>
+                            <span class="suite-card__feature">
+                                <i class="fas fa-tv suite-card__feature-icon"></i>
+                                Smart TV 50"
+                            </span>
+                            <span class="suite-card__feature">
+                                <i class="fas fa-wine-glass suite-card__feature-icon"></i>
+                                Minibar
+                            </span>
+                        </div>
+                        <a href="https://wa.me/573001234567?text=Hola, me interesa la Suite Romance" class="suite-card__cta">Consultar Disponibilidad</a>
+                    </div>
+                </article>
+                
+                <article class="suite-card fade-in visible">
+                    <div class="suite-card__image-wrapper">
+                        <img src="https://images.unsplash.com/photo-1631049307264-da0ec9d70304?w=600" alt="Suite Premium" class="suite-card__image">
+                        <div class="suite-card__overlay">
+                            <i class="fas fa-search-plus suite-card__overlay-icon"></i>
+                        </div>
+                    </div>
+                    <div class="suite-card__content">
+                        <h3 class="suite-card__title">Suite Premium</h3>
+                        <p class="suite-card__description">Lujo y confort en cada detalle. Amplio espacio con amenidades exclusivas para una experiencia superior.</p>
+                        <div class="suite-card__features">
+                            <span class="suite-card__feature">
+                                <i class="fas fa-hot-tub suite-card__feature-icon"></i>
+                                Jacuzzi de lujo
+                            </span>
+                            <span class="suite-card__feature">
+                                <i class="fas fa-bed suite-card__feature-icon"></i>
+                                King size
+                            </span>
+                            <span class="suite-card__feature">
+                                <i class="fas fa-champagne-glasses suite-card__feature-icon"></i>
+                                Frigobar premium
+                            </span>
+                        </div>
+                        <a href="https://wa.me/573001234567?text=Hola, me interesa la Suite Premium" class="suite-card__cta">Consultar Disponibilidad</a>
+                    </div>
+                </article>
+                
+                <article class="suite-card fade-in visible">
+                    <div class="suite-card__image-wrapper">
+                        <img src="https://images.unsplash.com/photo-1566665797739-1674de7a421a?w=600" alt="Suite Imperial" class="suite-card__image">
+                        <div class="suite-card__overlay">
+                            <i class="fas fa-search-plus suite-card__overlay-icon"></i>
+                        </div>
+                    </div>
+                    <div class="suite-card__content">
+                        <h3 class="suite-card__title">Suite Imperial</h3>
+                        <p class="suite-card__description">La máxima expresión de elegancia. Decoración majestuosa y servicios exclusivos para ocasiones especiales.</p>
+                        <div class="suite-card__features">
+                            <span class="suite-card__feature">
+                                <i class="fas fa-hot-tub suite-card__feature-icon"></i>
+                                Jacuzzi doble
+                            </span>
+                            <span class="suite-card__feature">
+                                <i class="fas fa-star suite-card__feature-icon"></i>
+                                Decoración temática
+                            </span>
+                            <span class="suite-card__feature">
+                                <i class="fas fa-wifi suite-card__feature-icon"></i>
+                                WiFi premium
+                            </span>
+                        </div>
+                        <a href="https://wa.me/573001234567?text=Hola, me interesa la Suite Imperial" class="suite-card__cta">Consultar Disponibilidad</a>
+                    </div>
+                </article>
+                
+                <article class="suite-card fade-in visible">
+                    <div class="suite-card__image-wrapper">
+                        <img src="https://images.unsplash.com/photo-1590490360182-c33d57733427?w=600" alt="Suite Passion" class="suite-card__image">
+                        <div class="suite-card__overlay">
+                            <i class="fas fa-search-plus suite-card__overlay-icon"></i>
+                        </div>
+                    </div>
+                    <div class="suite-card__content">
+                        <h3 class="suite-card__title">Suite Passion</h3>
+                        <p class="suite-card__description">Intensidad y sofisticación. Ambiente envolvente con iluminación especial y detalles que despiertan los sentidos.</p>
+                        <div class="suite-card__features">
+                            <span class="suite-card__feature">
+                                <i class="fas fa-spa suite-card__feature-icon"></i>
+                                Ambiente spa
+                            </span>
+                            <span class="suite-card__feature">
+                                <i class="fas fa-lightbulb suite-card__feature-icon"></i>
+                                Iluminación LED
+                            </span>
+                            <span class="suite-card__feature">
+                                <i class="fas fa-music suite-card__feature-icon"></i>
+                                Sistema de audio
+                            </span>
+                        </div>
+                        <a href="https://wa.me/573001234567?text=Hola, me interesa la Suite Passion" class="suite-card__cta">Consultar Disponibilidad</a>
+                    </div>
+                </article>
+                
+                <article class="suite-card fade-in visible">
+                    <div class="suite-card__image-wrapper">
+                        <img src="https://images.unsplash.com/photo-1611892440504-42a792e24d32?w=600" alt="Suite Deluxe" class="suite-card__image">
+                        <div class="suite-card__overlay">
+                            <i class="fas fa-search-plus suite-card__overlay-icon"></i>
+                        </div>
+                    </div>
+                    <div class="suite-card__content">
+                        <h3 class="suite-card__title">Suite Deluxe</h3>
+                        <p class="suite-card__description">Modernidad y confort se unen. Diseño contemporáneo con tecnología de punta para tu máxima comodidad.</p>
+                        <div class="suite-card__features">
+                            <span class="suite-card__feature">
+                                <i class="fas fa-shower suite-card__feature-icon"></i>
+                                Ducha de lluvia
+                            </span>
+                            <span class="suite-card__feature">
+                                <i class="fas fa-snowflake suite-card__feature-icon"></i>
+                                Climatización
+                            </span>
+                            <span class="suite-card__feature">
+                                <i class="fas fa-couch suite-card__feature-icon"></i>
+                                Sala de estar
+                            </span>
+                        </div>
+                        <a href="https://wa.me/573001234567?text=Hola, me interesa la Suite Deluxe" class="suite-card__cta">Consultar Disponibilidad</a>
+                    </div>
+                </article>
+                
+                <article class="suite-card fade-in visible">
+                    <div class="suite-card__image-wrapper">
+                        <img src="https://images.unsplash.com/photo-1595521624992-48a59aef95e3?w=600" alt="Suite Infinity" class="suite-card__image">
+                        <div class="suite-card__overlay">
+                            <i class="fas fa-search-plus suite-card__overlay-icon"></i>
+                        </div>
+                    </div>
+                    <div class="suite-card__content">
+                        <h3 class="suite-card__title">Suite Infinity</h3>
+                        <p class="suite-card__description">Exclusividad absoluta. Nuestra suite más amplia y equipada, diseñada para crear recuerdos eternos.</p>
+                        <div class="suite-card__features">
+                            <span class="suite-card__feature">
+                                <i class="fas fa-water suite-card__feature-icon"></i>
+                                Jacuzzi panorámico
+                            </span>
+                            <span class="suite-card__feature">
+                                <i class="fas fa-moon suite-card__feature-icon"></i>
+                                Vista nocturna
+                            </span>
+                            <span class="suite-card__feature">
+                                <i class="fas fa-crown suite-card__feature-icon"></i>
+                                Servicio VIP
+                            </span>
+                        </div>
+                        <a href="https://wa.me/573001234567?text=Hola, me interesa la Suite Infinity" class="suite-card__cta">Consultar Disponibilidad</a>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+    
+    <!-- ========================================
+         SERVICIOS E INSTALACIONES
+    ======================================== -->
+    <section class="services" id="servicios">
+        <div class="services__container">
+            <h2 class="section__title">Servicios e Instalaciones</h2>
+            <p class="section__subtitle">Todo lo que necesitas para una experiencia perfecta</p>
+            
+            <div class="services__grid">
+                <div class="service-card fade-in visible">
+                    <i class="fas fa-car service-card__icon"></i>
+                    <h3 class="service-card__title">Garaje Privado</h3>
+                    <p class="service-card__description">Estacionamiento cubierto y privado para cada suite. Tu privacidad comienza desde que llegas.</p>
+                </div>
+                
+                <div class="service-card fade-in visible">
+                    <i class="fas fa-hot-tub service-card__icon"></i>
+                    <h3 class="service-card__title">Jacuzzis Premium</h3>
+                    <p class="service-card__description">Suites equipadas con jacuzzis de alta gama, perfectos para momentos de relax y romance.</p>
+                </div>
+                
+                <div class="service-card fade-in visible">
+                    <i class="fas fa-tv service-card__icon"></i>
+                    <h3 class="service-card__title">Smart TV</h3>
+                    <p class="service-card__description">Televisores de última generación con acceso a plataformas de streaming y cable premium.</p>
+                </div>
+                
+                <div class="service-card fade-in visible">
+                    <i class="fas fa-wifi service-card__icon"></i>
+                    <h3 class="service-card__title">WiFi de Alta Velocidad</h3>
+                    <p class="service-card__description">Conexión a internet de fibra óptica en todas las suites, completamente gratuita.</p>
+                </div>
+                
+                <div class="service-card fade-in visible">
+                    <i class="fas fa-wine-bottle service-card__icon"></i>
+                    <h3 class="service-card__title">Minibar</h3>
+                    <p class="service-card__description">Frigobar equipado con bebidas selectas y snacks para complementar tu estadía.</p>
+                </div>
+                
+                <div class="service-card fade-in visible">
+                    <i class="fas fa-palette service-card__icon"></i>
+                    <h3 class="service-card__title">Decoración Temática</h3>
+                    <p class="service-card__description">Cada suite con diseño único y ambientación especial para crear la atmósfera ideal.</p>
+                </div>
+                
+                <div class="service-card fade-in visible">
+                    <i class="fas fa-snowflake service-card__icon"></i>
+                    <h3 class="service-card__title">Climatización</h3>
+                    <p class="service-card__description">Sistema de aire acondicionado de última generación para tu confort en cualquier temporada.</p>
+                </div>
+                
+                <div class="service-card fade-in visible">
+                    <i class="fas fa-lock service-card__icon"></i>
+                    <h3 class="service-card__title">Seguridad 24/7</h3>
+                    <p class="service-card__description">Vigilancia discreta y sistemas de seguridad para tu tranquilidad total.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- ========================================
+         UBICACIÓN Y CONTACTO
+    ======================================== -->
+    <section class="location" id="ubicacion">
+        <div class="location__container">
+            <h2 class="section__title">Ubicación y Contacto</h2>
+            <p class="section__subtitle">Encuéntranos fácilmente</p>
+            
+            <div class="location__content">
+                <div class="location__info">
+                    <div class="location__item fade-in visible">
+                        <i class="fas fa-map-marker-alt location__icon"></i>
+                        <div class="location__item-content">
+                            <h3>Dirección</h3>
+                            <p>Carrera 27 #45-32, Bucaramanga<br>Santander, Colombia</p>
+                        </div>
+                    </div>
+                    
+                    <div class="location__item fade-in visible">
+                        <i class="fas fa-phone location__icon"></i>
+                        <div class="location__item-content">
+                            <h3>Teléfono</h3>
+                            <p><a href="tel:+576076543210">+57 (607) 654-3210</a></p>
+                        </div>
+                    </div>
+                    
+                    <div class="location__item fade-in visible">
+                        <i class="fab fa-whatsapp location__icon"></i>
+                        <div class="location__item-content">
+                            <h3>WhatsApp</h3>
+                            <p><a href="https://wa.me/573001234567">+57 300 123 4567</a><br>Disponible 24/7 para reservas</p>
+                        </div>
+                    </div>
+                    
+                    <div class="location__item fade-in visible">
+                        <i class="fas fa-clock location__icon"></i>
+                        <div class="location__item-content">
+                            <h3>Horario de Atención</h3>
+                            <p>Abierto las 24 horas<br>Todos los días del año</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="location__map fade-in visible">
+                    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3959.5649621907!2d-73.12306468520168!3d7.117320594866891!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x8e683f7e7e5e7e7e%3A0x7e7e7e7e7e7e7e7e!2sBucaramanga%2C%20Santander!5e0!3m2!1ses!2sco!4v1234567890" allowfullscreen="" loading="lazy"></iframe>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- ========================================
+         FORMULARIO DE CONTACTO
+    ======================================== -->
+    <section class="contact" id="contacto">
+        <div class="contact__container">
+            <h2 class="section__title">Contáctanos</h2>
+            <p class="section__subtitle">Envíanos tu consulta y te responderemos a la brevedad</p>
+            
+            <form class="contact__form" netlify="">
+                <div class="contact__form-group">
+                    <label for="nombre" class="contact__form-label">Nombre Completo *</label>
+                    <input type="text" id="nombre" name="nombre" class="contact__form-input" required="">
+                </div>
+                
+                <div class="contact__form-group">
+                    <label for="telefono" class="contact__form-label">Teléfono / WhatsApp *</label>
+                    <input type="tel" id="telefono" name="telefono" class="contact__form-input" required="">
+                </div>
+                
+                <div class="contact__form-group">
+                    <label for="email" class="contact__form-label">Email (opcional)</label>
+                    <input type="email" id="email" name="email" class="contact__form-input">
+                </div>
+                
+                <div class="contact__form-group">
+                    <label for="fecha" class="contact__form-label">Fecha Deseada</label>
+                    <input type="date" id="fecha" name="fecha" class="contact__form-input">
+                </div>
+                
+                <div class="contact__form-group">
+                    <label for="suite" class="contact__form-label">Suite de Interés</label>
+                    <select id="suite" name="suite" class="contact__form-select">
+                        <option value="">Selecciona una suite</option>
+                        <option value="Romance">Suite Romance</option>
+                        <option value="Premium">Suite Premium</option>
+                        <option value="Imperial">Suite Imperial</option>
+                        <option value="Passion">Suite Passion</option>
+                        <option value="Deluxe">Suite Deluxe</option>
+                        <option value="Infinity">Suite Infinity</option>
+                    </select>
+                </div>
+                
+                <div class="contact__form-group">
+                    <label for="mensaje" class="contact__form-label">Mensaje o Consulta</label>
+                    <textarea id="mensaje" name="mensaje" class="contact__form-textarea"></textarea>
+                </div>
+                
+                <button type="submit" class="contact__form-submit">Enviar Consulta</button>
+            </form>
+        </div>
+    </section>
+    
+    <!-- ========================================
+         FOOTER
+    ======================================== -->
+    <footer class="footer">
+        <div class="footer__container">
+            <div class="footer__section">
+                <h3 class="footer__logo">Fuente de Amor</h3>
+                <p class="footer__description">
+                    Tu escape romántico ideal. Creando momentos únicos en el lugar perfecto desde hace más de 10 años.
+                </p>
+                <div class="footer__social">
+                    <a href="#" class="footer__social-link" aria-label="Instagram">
+                        <i class="fab fa-instagram"></i>
+                    </a>
+                    <a href="#" class="footer__social-link" aria-label="Facebook">
+                        <i class="fab fa-facebook-f"></i>
+                    </a>
+                    <a href="#" class="footer__social-link" aria-label="WhatsApp">
+                        <i class="fab fa-whatsapp"></i>
+                    </a>
+                </div>
+            </div>
+            
+            <div class="footer__section">
+                <h4 class="footer__title">Enlaces Rápidos</h4>
+                <ul class="footer__links">
+                    <li><a href="#inicio" class="footer__link">Inicio</a></li>
+                    <li><a href="#nosotros" class="footer__link">Nosotros</a></li>
+                    <li><a href="#suites" class="footer__link">Suites</a></li>
+                    <li><a href="#servicios" class="footer__link">Servicios</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer__section">
+                <h4 class="footer__title">Contacto</h4>
+                <ul class="footer__links">
+                    <li><a href="#ubicacion" class="footer__link">Ubicación</a></li>
+                    <li><a href="#contacto" class="footer__link">Formulario</a></li>
+                    <li><a href="https://wa.me/573001234567" class="footer__link">WhatsApp</a></li>
+                    <li><a href="tel:+576076543210" class="footer__link">Teléfono</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer__section">
+                <h4 class="footer__title">Horario</h4>
+                <ul class="footer__links">
+                    <li class="footer__link">Lunes - Domingo</li>
+                    <li class="footer__link">24 horas</li>
+                    <li class="footer__link">Atención continua</li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="footer__bottom">
+            <p>© 2025 Motel Fuente de Amor. Todos los derechos reservados.</p>
+            <p class="footer__credits">Desarrollado por <a href="#">Webloom</a></p>
+        </div>
+    </footer>
+    
+    <!-- ========================================
+         BOTÓN FLOTANTE DE WHATSAPP
+    ======================================== -->
+    <a href="https://wa.me/573001234567?text=Hola, me gustaría hacer una consulta" class="whatsapp-float" target="_blank" rel="noopener noreferrer">
+        <i class="fab fa-whatsapp whatsapp-float__icon"></i>
+        <span class="whatsapp-float__tooltip">¿Necesitas ayuda? Escríbenos</span>
+    </a>
+    
+    <!-- ========================================
+         JAVASCRIPT
+    ======================================== -->
+    <script>
+        // Menú hamburguesa
+        const hamburger = document.querySelector('.header__hamburger');
+        const mobileMenu = document.querySelector('.header__mobile-menu');
+        const mobileLinks = document.querySelectorAll('.header__mobile-link');
+        
+        hamburger.addEventListener('click', () => {
+            hamburger.classList.toggle('active');
+            mobileMenu.classList.toggle('active');
+        });
+        
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                hamburger.classList.remove('active');
+                mobileMenu.classList.remove('active');
+            });
+        });
+        
+        // Header scroll effect
+        const header = document.querySelector('.header');
+        
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 100) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+        });
+        
+        // Animaciones al hacer scroll (Intersection Observer)
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -100px 0px'
+        };
+        
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+        
+        const fadeElements = document.querySelectorAll('.fade-in');
+        fadeElements.forEach(el => observer.observe(el));
+        
+        // Formulario validación básica
+        const contactForm = document.querySelector('.contact__form');
+        
+        contactForm.addEventListener('submit', (e) => {
+            const nombre = document.getElementById('nombre').value.trim();
+            const telefono = document.getElementById('telefono').value.trim();
+            
+            if (nombre === '' || telefono === '') {
+                e.preventDefault();
+                alert('Por favor completa los campos obligatorios (Nombre y Teléfono)');
+            }
+        });
+        
+        // Smooth scroll para enlaces internos
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    const headerHeight = document.querySelector('.header').offsetHeight;
+                    const targetPosition = target.offsetTop - headerHeight;
+                    
+                    window.scrollTo({
+                        top: targetPosition,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+    </script>
+
+
+            <script>// Write JavaScript here</script>
+        
+    
+</body>
